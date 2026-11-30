@@ -310,11 +310,13 @@ article > .prose > :last-child {
 }
 
 .index a span {
+    transform: perspective(100px) translateX(0);
+    will-change: transform;
     transition: transform 0.2s ease;
 }
 
 .index a:hover span {
-    transform: translateX(4px);
+    transform: perspective(100px) translateX(4px);
 }
 
 
@@ -841,5 +843,12 @@ mark {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+
+    /* 首页列表的悬停位移很小，保留这段过渡 */
+    .index a,
+    .index a time,
+    .index a span {
+        transition-duration: 0.2s !important;
     }
 }
