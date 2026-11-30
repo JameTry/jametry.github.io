@@ -181,9 +181,13 @@ main {
 }
 
 article {
-    padding-bottom: 2rem;
+    padding-bottom: 5.5rem;
     border-bottom: 1px solid var(--rule);
-    margin-bottom: 5rem;
+    margin-bottom: 7rem;
+}
+
+article > .prose > :last-child {
+    margin-bottom: 0;
 }
 
 .poem-spot {
@@ -584,9 +588,6 @@ img {
     max-height: 34rem;
     margin: 2.5rem auto;
     border-radius: 4px;
-    box-shadow:
-        0 0 0 1px var(--rule),
-        0 18px 40px -24px rgba(0, 0, 0, 0.4);
 }
 
 code,
