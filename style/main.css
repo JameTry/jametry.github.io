@@ -541,10 +541,12 @@ hr {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.18s ease;
+    pointer-events: none;
     z-index: 30;
 }
 
-.prose .link-group li:hover .desc {
+.prose .link-group a:hover ~ .desc,
+.prose .link-group a:focus-visible ~ .desc {
     opacity: 1;
     visibility: visible;
 }
