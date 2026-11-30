@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>我错过了许多暮色紧接着的朝阳 · Jame</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gentium-plus@5.3.0/400.css">
+    <link rel="stylesheet" href="/style/main_mini.css">
+    <script>
+        try {
+            var t = localStorage.getItem('jame-theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { }
+    </script>
+    <script src="/js/site_mini.js" defer></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="side">
+            <a class="brand" href="/">Jame</a>
+            <nav class="side-nav">
+                <a href="/html/other/nav">杂项</a>
+                <a href="/html/links">链接</a>
+                <a href="/html/message">留言</a>
+                <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a>
+            </nav>
+            <button class="theme-toggle" type="button" title="切换主题" aria-label="切换主题">◐</button>
+        </aside>
+
+        <main>
+            <article>
+                <header class="post-head">
+                    <time datetime="2026-11-30">2026.11.30</time>
+                    <h1>我错过了许多暮色紧接着的朝阳</h1>
+                </header>
+
+                <div class="poems">
+                    <p>我错过了许多暮色紧接着的朝阳</p>
+                    <p>许多静得出奇的街道</p>
+                    <p>慷慨、热烈地生活</p>
+                    <p>闲暇时应该痛恨的自我</p>
+                    <br>
+                    <p>牵牛花呢？</p>
+                    <p>银杏叶呢？</p>
+                    <p>候鸟早早飞向南方</p>
+                    <p>直到冬天我又一次</p>
+                    <p>没能把自己织成一件合身的毛衣</p>
+                </div>
+            </article>
+
+            <div id="tcomment" class="post-comments"></div>
+            <script>
+                (function () {
+                    var s = document.createElement('script');
+                    s.src = 'https://registry.npmmirror.com/twikoo/1.6.41/files/dist/twikoo.min.js';
+                    s.async = true;
+                    s.onload = function () {
+                        twikoo.init({
+                            envId: 'https://comment.jame.work',
+                            el: '#tcomment',
+                            lang: 'zh-CN'
+                        });
+                    };
+                    document.body.appendChild(s);
+                })();
+            </script>
+        </main>
+    </div>
+</body>
+
+</html>
