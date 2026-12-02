@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -22,10 +23,12 @@ import java.util.regex.Pattern;
 public class RssGen {
 
     private static final String POST_DIR = "\\html\\post";
+    private static final String OTHER_DIR = "\\html\\other";
     private static final String INDEX_FILE = "\\index.html";
     private static final String CNAME_FILE = "\\CNAME";
     private static final String OUTPUT_FILE = "\\feed.xml";
     private static final String POST_PATH_PREFIX = "/html/post/";
+    private static final String OTHER_PATH_PREFIX = "/html/other/";
 
     private static final String FALLBACK_SITE = "https://jame.work";
     private static final String FALLBACK_TITLE = "Jame";
@@ -41,9 +44,12 @@ public class RssGen {
 
 
     public static void run(String projectPath) throws Exception {
-        List<Post> posts = collect(projectPath + POST_DIR);
+        List<Post> posts = new ArrayList<>();
+        posts.addAll(collect(projectPath + POST_DIR, POST_PATH_PREFIX));
+        // html/other 里文件名以 r 结尾的（如 18r.html）也收进 feed
+        posts.addAll(collectOther(projectPath + OTHER_DIR));
         if (posts.isEmpty()) {
-            System.out.println("html/post 下没有可用的文章，未生成 feed.xml");
+            System.out.println("没有可用的文章，未生成 feed.xml");
             return;
         }
 
@@ -64,7 +70,7 @@ public class RssGen {
     /**
      * 只读地扫一遍文章页。这里刻意不碰文章文件本身，免得生成 feed 顺带改了别的东西。
      */
-    private static List<Post> collect(String dir) {
+    private static List<Post> collect(String dir, String prefix) {
         File folder = new File(dir);
         File[] files = folder.listFiles((d, name) -> name.endsWith(".html"));
         List<Post> posts = new ArrayList<>();
@@ -87,7 +93,39 @@ public class RssGen {
                     continue;
                 }
 
-                posts.add(new Post(file.getName().replace(".html", ""), LocalDate.parse(iso), h1.text().trim()));
+                posts.add(new Post(file.getName().replace(".html", ""), LocalDate.parse(iso), h1.text().trim(), prefix));
+            } catch (Exception e) {
+                System.out.println("跳过 " + file.getName() + "：" + e.getMessage());
+            }
+        }
+        return posts;
+    }
+
+    /**
+     * html/other 下文件名以 r 结尾的页面（如 18r）也收进 feed。
+     * 这类页面没有 .post-head，标题取 h1 或 &lt;title&gt;，日期用文件最后修改时间。
+     */
+    private static List<Post> collectOther(String dir) {
+        File folder = new File(dir);
+        File[] files = folder.listFiles((d, name) -> name.endsWith("r.html"));
+        List<Post> posts = new ArrayList<>();
+        if (files == null) {
+            return posts;
+        }
+
+        for (File file : files) {
+            try {
+                Document doc = Jsoup.parse(file, "UTF-8");
+                Element h1 = doc.selectFirst("h1");
+                String title = h1 != null ? h1.text().trim() : doc.title().trim();
+                if (title.isEmpty()) {
+                    System.out.println("跳过 " + file.getName() + "：找不到标题");
+                    continue;
+                }
+                String name = file.getName();
+                String id = name.substring(0, name.length() - ".html".length());
+                LocalDate date = Instant.ofEpochMilli(file.lastModified()).atZone(ZONE).toLocalDate();
+                posts.add(new Post(id, date, title, OTHER_PATH_PREFIX));
             } catch (Exception e) {
                 System.out.println("跳过 " + file.getName() + "：" + e.getMessage());
             }
@@ -109,7 +147,7 @@ public class RssGen {
                 .append("/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n");
 
         for (Post p : posts) {
-            String link = site + POST_PATH_PREFIX + p.id;
+            String link = site + p.prefix + p.id;
             sb.append("    <item>\n");
             sb.append("      <title>").append(escape(p.title)).append("</title>\n");
             sb.append("      <link>").append(escape(link)).append("</link>\n");
@@ -159,11 +197,13 @@ public class RssGen {
         final String id;
         final LocalDate date;
         final String title;
+        final String prefix;
 
-        Post(String id, LocalDate date, String title) {
+        Post(String id, LocalDate date, String title, String prefix) {
             this.id = id;
             this.date = date;
             this.title = title;
+            this.prefix = prefix;
         }
     }
 }

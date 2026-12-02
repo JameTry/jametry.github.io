@@ -381,7 +381,7 @@ article > .prose > :last-child {
 
 .prose blockquote p {
     text-indent: 0;
-    margin: 0 0 0.2rem;
+    margin: 0 0 1.1rem;
 }
 
 .prose blockquote p:last-child {
