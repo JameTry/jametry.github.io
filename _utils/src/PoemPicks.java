@@ -14,14 +14,14 @@ import java.util.regex.Pattern;
 
 
 /**
- * 从 18r.html 里收集手工挑好的诗句（class="pick" 的段落），
+ * 从 18.html 里收集手工挑好的诗句（class="pick" 的段落），
  * 生成首页随机展示用的 JSON，写入 index.html 的 poem-picks 占位。
  *
  * 锚点用 site.js 里 initToc 运行时生成的 sec-N，序号与这里的顺序一致。
  */
 public class PoemPicks {
 
-    private static final String POEM_FILE = "\\html\\other\\18r.html";
+    private static final String POEM_FILE = "\\html\\other\\18.html";
     private static final String INDEX_FILE = "\\index.html";
     private static final Pattern PLACEHOLDER = Pattern.compile(
             "(<script id=\"poem-picks\" type=\"application/json\">)(.*?)(</script>)",

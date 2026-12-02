@@ -46,7 +46,7 @@ public class RssGen {
     public static void run(String projectPath) throws Exception {
         List<Post> posts = new ArrayList<>();
         posts.addAll(collect(projectPath + POST_DIR, POST_PATH_PREFIX));
-        // html/other 里文件名以 r 结尾的（如 18r.html）也收进 feed
+        // html/other 里文件名包含 r 的（如 20r.html）也收进 feed
         posts.addAll(collectOther(projectPath + OTHER_DIR));
         if (posts.isEmpty()) {
             System.out.println("没有可用的文章，未生成 feed.xml");
@@ -102,12 +102,19 @@ public class RssGen {
     }
 
     /**
-     * html/other 下文件名以 r 结尾的页面（如 18r）也收进 feed。
-     * 这类页面没有 .post-head，标题取 h1 或 &lt;title&gt;，日期用文件最后修改时间。
+     * html/other 下文件名包含 r 的页面（如 20r.html）也收进 feed。
+     * 如果有 .post-head，就按文章页取日期和标题；
+     * 没有的情况下标题取 h1 或 &lt;title&gt;，日期用文件最后修改时间。
      */
     private static List<Post> collectOther(String dir) {
         File folder = new File(dir);
-        File[] files = folder.listFiles((d, name) -> name.endsWith("r.html"));
+        File[] files = folder.listFiles((d, name) -> {
+            if (!name.toLowerCase(Locale.ROOT).endsWith(".html")) {
+                return false;
+            }
+            String base = name.substring(0, name.length() - ".html".length());
+            return base.toLowerCase(Locale.ROOT).contains("r");
+        });
         List<Post> posts = new ArrayList<>();
         if (files == null) {
             return posts;
@@ -116,15 +123,26 @@ public class RssGen {
         for (File file : files) {
             try {
                 Document doc = Jsoup.parse(file, "UTF-8");
-                Element h1 = doc.selectFirst("h1");
-                String title = h1 != null ? h1.text().trim() : doc.title().trim();
+                Element time = doc.selectFirst("article .post-head time");
+                Element headH1 = doc.selectFirst("article .post-head h1");
+
+                String iso = time == null ? "" : time.attr("datetime").trim();
+                LocalDate date = iso.isEmpty()
+                        ? Instant.ofEpochMilli(file.lastModified()).atZone(ZONE).toLocalDate()
+                        : LocalDate.parse(iso);
+
+                Element titleEl = headH1 != null ? headH1 : doc.selectFirst("h1");
+                String title = titleEl != null ? titleEl.text().trim() : "";
+                if (title.isEmpty()) {
+                    title = doc.title().trim();
+                }
                 if (title.isEmpty()) {
                     System.out.println("跳过 " + file.getName() + "：找不到标题");
                     continue;
                 }
+
                 String name = file.getName();
                 String id = name.substring(0, name.length() - ".html".length());
-                LocalDate date = Instant.ofEpochMilli(file.lastModified()).atZone(ZONE).toLocalDate();
                 posts.add(new Post(id, date, title, OTHER_PATH_PREFIX));
             } catch (Exception e) {
                 System.out.println("跳过 " + file.getName() + "：" + e.getMessage());
