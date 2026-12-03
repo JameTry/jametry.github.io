@@ -155,7 +155,7 @@
         var lines = document.getElementById('poem-spot-lines');
         if (!link || !title || !lines) return;
 
-        link.href = '/html/other/18r#' + pick.anchor;
+        link.href = '/html/other/18#' + pick.anchor;
         title.textContent = pick.title;
         lines.textContent = (pick.lines || []).join('\n');
         box.hidden = false;
