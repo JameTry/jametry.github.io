@@ -42,7 +42,6 @@ public class PoemPicks {
         List<Item> items = new ArrayList<>();
         int index = 0;
         for (Element head : heads) {
-            List<String> lines = new ArrayList<>();
             Element next = head.nextElementSibling();
             while (next != null && !"h2".equals(next.tagName())) {
                 List<String> group = new ArrayList<>();
