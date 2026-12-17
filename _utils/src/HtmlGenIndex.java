@@ -73,24 +73,41 @@ public class HtmlGenIndex {
                 String html = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
                 Document doc = Jsoup.parse(html, "UTF-8");
 
-                Element time = doc.selectFirst("article .post-head time");
-                Element h1 = doc.selectFirst("article .post-head h1");
-                if (time == null || h1 == null) {
-                    System.out.println("跳过 " + file.getName() + "：缺少 time 或 h1");
+                Element h1 = doc.selectFirst("article h1");
+                if (h1 == null) {
+                    System.out.println("跳过 " + file.getName() + "：缺少 h1");
                     continue;
                 }
-                String iso = time.attr("datetime").trim();
-                if (iso.isEmpty()) {
-                    System.out.println("跳过 " + file.getName() + "：time 上没有 datetime");
-                    continue;
+
+                String iso = "";
+                Element time = doc.selectFirst("article time");
+                if (time != null) {
+                    iso = time.attr("datetime").trim();
+                    if (iso.isEmpty()) {
+                        iso = time.text().trim().replace('.', '-');
+                    }
+                }
+                LocalDate date;
+                try {
+                    date = iso.isEmpty()
+                            ? java.time.Instant.ofEpochMilli(file.lastModified())
+                                    .atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                            : LocalDate.parse(iso);
+                } catch (Exception e) {
+                    date = java.time.Instant.ofEpochMilli(file.lastModified())
+                            .atZone(java.time.ZoneId.systemDefault()).toLocalDate();
                 }
 
                 String title = h1.text().trim();
-                if (syncTitle(file, html, title)) {
-                    System.out.println("title 已同步: " + file.getName() + " -> " + title + TITLE_SUFFIX);
+                try {
+                    if (syncTitle(file, html, title)) {
+                        System.out.println("title 已同步: " + file.getName() + " -> " + title + TITLE_SUFFIX);
+                    }
+                } catch (Exception e) {
+                    System.out.println("警告 " + file.getName() + "：同步 title 失败（忽略，列表仍会写入）");
                 }
 
-                posts.add(new Post(file.getName().replace(".html", ""), LocalDate.parse(iso), title));
+                posts.add(new Post(file.getName().replace(".html", ""), date, title));
             } catch (Exception e) {
                 System.out.println("跳过 " + file.getName() + "：" + e.getMessage());
             }
