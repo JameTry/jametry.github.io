@@ -41,6 +41,11 @@ body {
     line-height: 1.1;
 }
 
+.site-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
 
 main {
     flex: 1;
