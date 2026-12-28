@@ -50,7 +50,7 @@ body {
 main {
     flex: 1;
     width: 100%;
-    max-width: 688px;
+    max-width: 788px;
     margin: 0 auto;
     padding: 56px 24px 64px;
 }
@@ -113,6 +113,42 @@ main {
 
 .prose p {
     margin: 0 0 1rem;
+}
+
+.prose img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    height: auto;
+    margin: 1.5rem auto;
+    border: 1px solid #e2e2e2;
+    border-radius: 2px;
+}
+
+.prose blockquote {
+    margin: 1.5rem 0;
+    padding: 12px 18px;
+    border-left: 2px solid #c8c8c8;
+    background: #efefef;
+    color: #5c5c5c;
+}
+
+.prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.prose a {
+    color: #2a2a2a;
+    text-decoration: underline;
+    text-decoration-color: #9a9a9a;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.prose a:hover {
+    color: #000;
+    text-decoration-color: #000;
 }
 
 
