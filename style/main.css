@@ -137,6 +137,23 @@ main {
     margin-bottom: 0;
 }
 
+/* 彩色引用块：给 blockquote 加 class="quote-colored" 启用。
+   --quote-color 控制主色（左侧竖线），改默认值即可全局换色；
+   单个引用块可在标签上写 style="--quote-color: #d9534f" 单独设置。
+   背景默认按主色自动调浅，也可以用 --quote-bg 单独指定。 */
+.prose blockquote.quote-colored {
+    --quote-color: #4c8bf5;
+    border-left: 3px solid var(--quote-color);
+    background: var(--quote-bg, #f2f6fd);
+    color: #444;
+}
+
+@supports (background: color-mix(in srgb, #000 8%, #fff)) {
+    .prose blockquote.quote-colored {
+        background: var(--quote-bg, color-mix(in srgb, var(--quote-color) 8%, #fff));
+    }
+}
+
 .prose a {
     color: #2a2a2a;
     text-decoration: underline;
