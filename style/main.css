@@ -137,14 +137,11 @@ main {
     margin-bottom: 0;
 }
 
-/* 彩色引用块：给 blockquote 加 class="quote-colored" 启用。
-   --quote-color 控制主色（左侧竖线），改默认值即可全局换色；
-   单个引用块可在标签上写 style="--quote-color: #d9534f" 单独设置。
-   背景默认按主色自动调浅，也可以用 --quote-bg 单独指定。 */
+
 .prose blockquote.quote-colored {
-    --quote-color: #4c8bf5;
+    --quote-color: #7a93a8;
     border-left: 3px solid var(--quote-color);
-    background: var(--quote-bg, #f2f6fd);
+    background: var(--quote-bg, #f5f6f8);
     color: #444;
 }
 
@@ -166,6 +163,78 @@ main {
 .prose a:hover {
     color: #000;
     text-decoration-color: #000;
+}
+
+/* 脚标注释：正文写 <sup class="fn" data-note="..."></sup>，由 footnotes.js 生成 */
+.prose sup.fn {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    margin-left: 1px;
+}
+
+.prose sup.fnref a {
+    color: #777;
+    text-decoration: none;
+    padding: 0 2px;
+    border-radius: 2px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.prose sup.fnref a:hover {
+    color: #222;
+    background: #efefef;
+}
+
+.prose .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e2e2;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: #777;
+}
+
+.prose .footnotes-title {
+    margin: 0 0 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #a0a0a0;
+}
+
+.prose .footnotes ol {
+    margin: 0;
+    padding-left: 1.4em;
+}
+
+.prose .footnotes li {
+    margin: 0 0 0.45rem;
+    padding-left: 2px;
+    scroll-margin-top: 24px;
+}
+
+.prose .footnotes li::marker {
+    color: #a0a0a0;
+    font-size: 0.9em;
+}
+
+.prose .footnotes li:target {
+    color: #222;
+}
+
+.prose .footnotes p {
+    margin: 0 0 0.5rem;
+}
+
+.prose .footnotes .fnback {
+    margin-left: 4px;
+    color: #a0a0a0;
+    text-decoration: none;
+}
+
+.prose .footnotes .fnback:hover {
+    color: #222;
 }
 
 
