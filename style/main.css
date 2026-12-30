@@ -139,15 +139,15 @@ main {
 
 
 .prose blockquote.quote-colored {
-    --quote-color: #7a93a8;
+    --quote-color: #6f8f7a;
     border-left: 3px solid var(--quote-color);
-    background: var(--quote-bg, #f5f6f8);
+    background: var(--quote-bg, #f1f4f2);
     color: #444;
 }
 
-@supports (background: color-mix(in srgb, #000 8%, #fff)) {
+@supports (background: color-mix(in srgb, #000 10%, #fff)) {
     .prose blockquote.quote-colored {
-        background: var(--quote-bg, color-mix(in srgb, var(--quote-color) 8%, #fff));
+        background: var(--quote-bg, color-mix(in srgb, var(--quote-color) 10%, #fff));
     }
 }
 
