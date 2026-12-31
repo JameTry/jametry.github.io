@@ -151,18 +151,77 @@ main {
     }
 }
 
+
+.prose blockquote.excerpt {
+    --quote-color: #c8c8c8;
+    --quote-bg: #f7f7f7;
+    padding: 10px 16px;
+    border-left: 2px solid var(--quote-color);
+    background: var(--quote-bg);
+    color: #222;
+}
+
+.prose blockquote.excerpt .excerpt-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin: 0 0 2px;
+    font-size: 0.82rem;
+    color: #8a8a8a;
+}
+
+.prose blockquote.excerpt .excerpt-meta b {
+    color: #222;
+    font-size: 1rem;
+}
+
+.prose blockquote.excerpt .excerpt-tag {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: #a0a0a0;
+}
+
+.prose blockquote.excerpt .excerpt-note {
+    display: block;
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--tag-color, #8a8a8a);
+    background: var(--tag-bg, #efefef);
+}
+
+/* 标签类型样式：留言板 / 私人笔记 / 草稿，颜色由 --tag-color、--tag-bg 控制 */
+.prose blockquote.excerpt .excerpt-note.tag-board {
+    --tag-color: #2f6da8;
+    --tag-bg: #eaf2fa;
+}
+
+.prose blockquote.excerpt .excerpt-note.tag-private {
+    --tag-color: #8a5a2b;
+    --tag-bg: #faf2e7;
+}
+
+.prose blockquote.excerpt .excerpt-note.tag-draft {
+    --tag-color: #5c7a5c;
+    --tag-bg: #eef4ee;
+}
+
 .prose a {
-    color: #2a2a2a;
+    color: #2f6da8;
     text-decoration: underline;
-    text-decoration-color: #9a9a9a;
+    text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 .prose a:hover {
-    color: #000;
-    text-decoration-color: #000;
+    color: #163e63;
+    text-decoration-thickness: 2px;
 }
 
 /* 脚标注释：正文写 <sup class="fn" data-note="..."></sup>，由 footnotes.js 生成 */
